@@ -34,13 +34,27 @@ const jitter = (p, r) => add(p, ball(r));
 
 const shapes = {
   net() {
-    const L = [5, 9, 12, 9, 4], nodes = L.map((n, l) => Array.from({length: n}, (_, i) => {
-      const a = i / n * TAU + l * .6, r = .22 + n * .055; return [(l - 2) * .68, Math.sin(a) * r, Math.cos(a) * r];
+    // A wide network whose last layer lines up with the left edge of the photo it is "generating".
+    const L = [3, 5, 8, 10, 12], X = [-1.5, -.86, -.16, .58, 1.5], nodes = L.map((n, l) => Array.from({length: n}, (_, i) => {
+      if (l == 4) return [1.5, .54 - i / (n - 1) * 1.08, 0];
+      const a = i / n * TAU + l * .7, r = .17 + l * .07; return [X[l], Math.sin(a) * r, Math.cos(a) * r];
     }));
-    const edges = []; for (let l = 0; l < 4; l++) for (const a of nodes[l]) for (let k = 0; k < 4; k++) edges.push([a, pick(nodes[l + 1]), l]);
-    const w = hex('#dcebf2'), b = hex('#58b7ff');
-    return build([[.42, () => { const l = R() * 5 | 0; return {p: jitter(pick(nodes[l]), .06), h: l / 4 * .8, c: w}; }],
-      [.58, () => { const [a, z, l] = pick(edges), t = R(); return {p: jitter(lerp(a, z, t), .006), h: (l + t) / 4 * .8, c: b}; }]]);
+    const edges = []; for (let l = 0; l < 4; l++) for (const a of nodes[l]) for (let k = 0; k < (l == 3 ? 3 : 4); k++) edges.push([a, pick(nodes[l + 1]), l]);
+    const w = hex('#dcebf2'), b = hex('#58b7ff'), o = hex('#ff9a5c');
+    return build([[.34, () => { const l = R() * 4 | 0; return {p: jitter(pick(nodes[l]), .055), h: l / 4 * .8, c: w}; }],
+      [.66, () => { const [a, z, l] = pick(edges), t = R(); return {p: jitter(lerp(a, z, t), .006), h: (l + t) / 4 * .8, c: l == 3 ? lerp(b, o, t) : b}; }]]);
+  },
+  people() {
+    // Two people talking. Words travel both ways, and an idea forms above them.
+    const a = hex('#ff9a5c'), b = hex('#4fb4ff'), w = hex('#fff3c4'), idea = Array.from({length: 9}, () => { const q = ball(1), n = Math.hypot(...q); return [q[0] / n * .3, .92 + q[1] / n * .3, q[2] / n * .3]; });
+    const person = d => () => {
+      const c = d < 0 ? a : b, q = ball(1), n = Math.hypot(...q), u = q.map(v => v / n);
+      if (R() < .4) return {p: [d * .84 + u[0] * .22, .12 + u[1] * .28, u[2] * .23], h: 2, c};
+      return {p: [d * .9 + u[0] * .46, -.88 + Math.abs(u[1]) * .62, u[2] * .28], h: 2, c};
+    };
+    const talk = d => () => { const t = R(), k = (R() * 5 | 0) - 2, x = d * (.58 - 1.16 * t); return {p: jitter([x, .05 + k * .07 * Math.sin(t * Math.PI) * 1.6, k * .05], .006), h: t * .8, c: lerp(d < 0 ? a : b, d < 0 ? b : a, t)}; };
+    const rise = () => { const d = pick([-1, 1]), t = R(); return {p: jitter([d * .7 * (1 - t) * (1 - t), .46 + .3 * t + .08 * Math.sin(t * 3), 0], .008), h: t * .8, c: lerp(d < 0 ? a : b, w, t)}; };
+    return build([[.3, person(-1)], [.3, person(1)], [.09, talk(-1)], [.09, talk(1)], [.06, rise], [.09, () => ({p: jitter(pick(idea), .035), h: .8, c: w})], [.07, () => ({p: jitter(lerp(pick(idea), pick(idea), R()), .004), h: .8, c: w})]]);
   },
   plc() {
     const mods = [-1.05, -.63, -.21, .21, .63, 1.05], g = hex('#3dff9a'), o = hex('#ffb02e'), s = hex('#7f96a3'), r = hex('#ff4b3e');
@@ -103,9 +117,10 @@ const shapes = {
   }
 };
 // x: sideways position on wide screens (-1..1), dim: brightness, s: size, tilt: resting angle
-const look = {net: {x: .5, y: .34, s: .92, c: '#9fdcff', turn: .35}, plc: {x: .45, s: .98, c: '#3dff9a', turn: -.5}, embed: {x: .45, s: .95, c: '#38d6e0', turn: 0}, agents: {x: .46, s: .92, c: '#ffc44d', turn: .2},
+const look = {net: {x: 0, y: 0, s: 1, c: '#9fdcff', turn: 0, calm: .12}, people: {x: .46, s: .98, y: -.02, c: '#ffb27f', turn: 0}, plc: {x: .45, s: .98, c: '#3dff9a', turn: -.5}, embed: {x: .45, s: .95, c: '#38d6e0', turn: 0}, agents: {x: .46, s: .92, c: '#ffc44d', turn: .2},
   bin: {x: .46, s: .9, c: '#57d98a', turn: .3, y: -.08}, apple: {x: .46, s: .92, c: '#ff6b5e', turn: 0}, bars: {x: .46, s: .95, c: '#a99bff', turn: -.6}, dust: {x: 0, s: 1, dim: .28, c: '#9fdcff', turn: 0}, hello: {x: 0, s: 1.02, y: .3, c: '#9fdcff', turn: 0}};
 
+const calm = n => look[n].calm ?? (n == 'hello' || n == 'dust' ? .4 : 1);
 const pulse = {x: 0, y: 0, t: -9}, hits = new Float32Array(12);
 window.field = {hits, burst(x, y) { pulse.x = x; pulse.y = y; pulse.t = performance.now() / 1000; wake(); }};
 let wake = () => {};
@@ -150,10 +165,12 @@ if (gl) {
 
   let W, H, wide, cur = -1, mouse = [9, 9], mt = [9, 9], force = 0, ft = 0, tops = [], last = 0, queued = false;
   const seen = new Float32Array(12);
-  const measure = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; wide = W > 800; canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(u.px, dpr * (wide ? Math.max(1.7, H / 430) : 1.7)); tops = sections.map(s => { const r = s.getBoundingClientRect(); return [r.top + scrollY, r.height]; }); wake(); };
+  const measure = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; wide = W > 800; canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(u.px, dpr * (wide ? Math.max(1.7, H / 430) : 1.7)); tops = sections.map(s => { const r = s.getBoundingClientRect(); return [r.top + scrollY, r.height]; }); { // Hang the network off the photo's left edge, wherever the layout puts it.
+    const g = document.getElementById('gen').getBoundingClientRect(), asp = W / H, size = wide ? Math.min(.62, .36 * asp) : Math.min(.4, asp * .6), l = look.net;
+    l.s = wide ? Math.min(1, (g.left - 24) / W * 2 / (3 * size / asp)) : .72; const top = g.top + scrollY, name = document.querySelector('h1').getBoundingClientRect().top + scrollY; l.y = 1 - (wide ? (top + name) / 2 : top + g.height * .45) / H * 2; if (wide) l.s = Math.min(l.s, (name - top) / (H * .58 * size)); l.x = g.left / W * 2 - 1 - 1.5 * l.s * size / asp; } wake(); };
   // Position along the page as a section number: 2.0 is resting on section 2, 2.5 is halfway to section 3.
   const where = () => { const y = scrollY + H * .5; for (let i = 0; i < tops.length - 1; i++) { const edge = tops[i][0] + tops[i][1]; if (y < edge + H * .32) return i + Math.max(0, Math.min(1, (y - edge + H * .32) / (H * .64))); } return tops.length - 1; };
-  const titles = sections.map(s => s.classList.contains('act') && !s.matches('.hero,.end') ? s.querySelector('h2') : null);
+  const titles = sections.map(s => s.classList.contains('act') && !s.matches('.hero,.end,#research') ? s.querySelector('h2') : null);
   function frame(ms) {
     queued = false; const now = ms / 1000, dt = Math.min(.05, now - last); last = now;
     const target = where(); cur = cur < 0 || still ? (still ? Math.round(target) : target) : cur + (target - cur) * (1 - Math.exp(-dt * 7));
@@ -164,8 +181,8 @@ if (gl) {
     const asp = W / H, size = wide ? Math.min(.62, .36 * asp) : Math.min(.4, asp * .6), sway = still ? 0 : Math.sin(now * .25) * .28 + (mouse[0] < 9 ? mouse[0] * .25 : 0);
     bind(na, A.a, A.ca); bind(nb, A.b, A.cb);
     gl.uniform1f(u.mx, k); gl.uniform1f(u.time, still ? .4 : now); gl.uniform1f(u.asp, asp); gl.uniform1f(u.dim, mix(l => l.dim ?? 1) * 1);
-    gl.uniform2f(u.rot, la.turn + sway * (na == 'hello' || na == 'dust' ? .4 : 1), lb.turn + sway * (nb == 'hello' || nb == 'dust' ? .4 : 1)); gl.uniform2f(u.scl, la.s, lb.s);
-    gl.uniform4f(u.off, wide ? mix(l => l.x) : 0, wide ? mix(l => l.y || 0) : mix(l => l.dim ? 0 : .5), size / asp, size);
+    gl.uniform2f(u.rot, la.turn + sway * calm(na), lb.turn + sway * calm(nb)); gl.uniform2f(u.scl, la.s, lb.s);
+    gl.uniform4f(u.off, wide ? mix(l => l.x) : mix(l => l === look.net ? l.x : 0), wide ? mix(l => l.y || 0) : mix(l => l === look.net ? l.y : l.dim ? 0 : .5), size / asp, size);
     gl.uniform2f(u.ms, mouse[0], mouse[1]); gl.uniform1f(u.mf, still ? 0 : force); gl.uniform3f(u.pl, pulse.x, pulse.y, still ? 9 : now - pulse.t); gl.uniform1fv(u.hit, seen);
     gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
     titles.forEach((h, j) => { if (h && Math.abs(j - cur) < 1.2) h.style.setProperty('--w', (still ? 125 : 125 - 63 * Math.min(1, Math.abs(j - cur) * 1.6)) + '%'); });
