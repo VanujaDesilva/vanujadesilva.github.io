@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vanuja De Silva, AI and data science</title>
+<meta name="claude:search" content="Personal portfolio of Vanuja De Silva, an AI and data science graduate from Sri Lanka. A black page where thousands of particles reshape into each project as you scroll, with a small fault-search demo you can type into and a wide graduation photo above the background section.">
+<meta name="description" content="Vanuja De Silva builds AI that works on site: offline on the factory floor, on a Raspberry Pi, through a phone camera.">
+<meta property="og:image" content="https://vanujadesilva.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Vanuja De Silva">
+<meta property="og:description" content="AI that works on site: offline on the factory floor, on a Raspberry Pi, through a phone camera.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* The page is black and white. Colour belongs to the particles, one palette per project. */
+:root{color-scheme:dark;--bg:#000;--ink:#f1f4f4;--soft:#a9b2b3;--line:#2c3233;--c:#9fdcff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+h1,h2{margin:0;font-weight:560;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+#field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main,header,footer{position:relative}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{#field{display:none}}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<style>
+header{position:absolute;inset:0 0 auto;z-index:2}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+nav a:hover{text-decoration:underline}
+.act{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding-block:90px}
+.act .txt{width:min(500px,42%)}
+h1{font-size:clamp(46px,8.4vw,124px);font-stretch:125%;margin-inline-start:-.04em}
+.hero{align-items:end}
+.hero .wrap{display:grid;gap:26px}
+.me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.me img{width:clamp(150px,15vw,210px);height:auto;border-radius:2px;display:block}
+.me>div{display:grid;gap:24px}
+.hero p{max-width:33em;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--ink);border-radius:2px;background:none;color:var(--ink);font:560 16px Archivo,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover,.btn.on{background:var(--ink);color:#000}
+.btn.on:hover{background:var(--c);border-color:var(--c)}
+</style>
+<header><nav class="wrap" aria-label="Main">
+<a href="#work">Work</a><a href="#try">Try it</a><a href="#path">Background</a><a href="cv.html">CV</a><a href="#contact">Contact</a>
+</nav></header>
+<main>
+<section class="act hero" data-shape="net"><div class="wrap">
+<h1>Vanuja<br>De Silva</h1>
+<div class="me"><img src="images/portrait.jpg" width="1200" height="1598" alt="Vanuja De Silva seated in a navy suit">
+<div><p>I build AI that works on site: offline on the factory floor, on a Raspberry Pi, through a phone camera. First-class AI and data science graduate, based in Colombo.</p>
+<div class="go"><a class="btn on" href="#work">See the work</a><a class="btn" href="cv.html">Read my CV</a></div></div></div>
+</div></section>
+
+<style>
+.act h2{font-size:clamp(38px,5.2vw,74px);white-space:nowrap;font-stretch:var(--w,125%);margin-inline-start:-.03em}
+.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.4;margin-top:20px}
+.act .txt>p:not(.lead){margin-top:16px;color:var(--soft)}
+.act .txt>.go{margin-top:26px}
+.act .txt>.when{margin-top:12px!important;color:var(--c)!important}
+dl{margin:28px 0 0;display:grid;gap:0}
+dl div{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-block:10px}
+dt{font-size:26px;font-weight:560;color:var(--c);line-height:1.1}
+dd{margin:0;color:var(--soft);line-height:1.4;font-size:16px}
+</style>
+<section class="act" id="work" data-shape="plc"><div class="wrap"><div class="txt">
+<h2>PLCPilot</h2>
+<p class="when">Research project, 2025 to 2026</p>
+<p class="lead">When a machine stops, the technician often has an error code, no internet and no time. PLCPilot diagnoses the fault from the official manuals, on an ordinary factory PC.</p>
+<p>A quantized Qwen 2.5 model answers only after the question has been checked for hazards, matched to the right PLC brand and grounded in retrieved pages. If it isn't confident, it says so and sends the technician to a specialist.</p>
+<dl>
+<div><dt>0</dt><dd>cloud calls. Language model, search index and interface all run locally on the CPU</dd></div>
+<div><dt>70/30</dt><dd>blend of dense vector search (FAISS) and keyword search (BM25)</dd></div>
+<div><dt>&lt;50%</dt><dd>confidence triggers a hand-off to a specialist instead of a guess</dd></div>
+<div><dt>3</dt><dd>PLC technicians scored its answers blind, without knowing which system wrote them</dd></div>
+</dl>
+<div class="go"><a class="btn on" href="#try">Try the idea</a><a class="btn" href="https://github.com/VanujaDesilva/PLCPilot">Code on GitHub</a></div>
+</div></div></section>
+
+<style>
+#q{width:100%;min-height:54px;padding:0 16px;background:#000;border:1px solid var(--soft);border-radius:2px;color:var(--ink);font:17px Archivo,sans-serif}
+#q:focus{border-color:var(--c)}
+form{margin-top:24px}
+label{display:block;margin-bottom:8px}
+.eg{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+.eg button{min-height:44px;padding:0;background:none;border:0;color:var(--soft);font:16px Archivo,sans-serif;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;text-align:start}
+.eg button:hover{color:var(--ink)}
+#out{margin-top:14px;min-height:318px}
+.verdict{font-size:19px;font-weight:560;line-height:1.35}
+.warn{background:#ffcf33;color:#000;padding:10px 14px;margin-bottom:14px;line-height:1.4;font-weight:560}
+.hit{border-top:1px solid var(--line);padding-block:10px;margin-top:10px;line-height:1.4;font-size:16px}
+.hit+.hit{margin-top:0}
+.hit b{display:flex;justify-content:space-between;gap:16px;font-weight:560}
+.hit span{color:var(--c);font-variant-numeric:tabular-nums}
+.hit p{color:var(--soft);margin-top:2px}
+.bar{display:flex;height:4px;margin-top:8px;background:var(--line)}
+.bar i{background:var(--c)}.bar i+i{background:var(--ink)}
+.note{font-size:15px}
+</style>
+<section class="act" id="try" data-shape="embed"><div class="wrap"><div class="txt">
+<h2>Ask it</h2>
+<p class="lead">Describe a PLC fault. Each cluster is one maintenance note, and the ones that match light up.</p>
+<form id="f"><label for="q">What is the PLC doing?</label><input id="q" autocomplete="off" maxlength="120" value="siemens red error light is flashing"></form>
+<div class="eg" id="eg"></div>
+<div id="out" aria-live="polite"></div>
+<p class="note">This is a miniature running in your browser, with 12 sample notes and no language model. It copies PLCPilot's order of steps: hazard check, brand filter, blended search, hand-off. Letter patterns stand in for the real embeddings. Don't use it to service a machine.</p>
+</div></div></section>
+
+<section class="act" data-shape="agents"><div class="wrap"><div class="txt">
+<h2>ResearchMind</h2>
+<p class="when">2026</p>
+<p class="lead">Five agents that take a question, search the web, analyse what they find, check the facts and write the report.</p>
+<p>I wrote the ReAct loop from scratch instead of using an agent framework, so every reason-act-observe step is visible and mine to change. LLaMA 3.1 runs locally through Ollama. FastAPI and Redis carry the work, and progress streams to the browser as it happens.</p>
+</div></div></section>
+
+<section class="act" data-shape="bin"><div class="wrap"><div class="txt">
+<h2>SmartBinX</h2>
+<p class="when">2025</p>
+<p class="lead">A waste bin that recognises what you throw in and sorts it, with the vision model running on the bin itself.</p>
+<p>EfficientNetV2, converted to TensorFlow Lite, classifies waste on a Raspberry Pi 4B. Ultrasonic and photoelectric sensors drive the sorting in real time, and the readings sync to the cloud.</p>
+</div></div></section>
+
+<section class="act" data-shape="apple"><div class="wrap"><div class="txt">
+<h2>SeeFresh</h2>
+<p class="when">Group project, 2023 to 2024</p>
+<p class="lead">Is this apple ripe, or has it turned? SeeFresh answers for people who can't see it, using the phone they already carry.</p>
+<p>Two models share the job. YOLOv8 finds the fruit or vegetable in the camera view, then Inception V3 judges how ripe or rotten it is.</p>
+</div></div></section>
+
+<section class="act" data-shape="bars"><div class="wrap"><div class="txt">
+<h2>Retail analytics</h2>
+<p class="when">2026</p>
+<p class="lead">From raw shopping records to a dashboard a manager can question.</p>
+<p>I cleaned and analysed shopping-trend data with Python and SQL, then built an interactive Power BI dashboard around the main business KPIs and documented the whole workflow.</p>
+</div></div></section>
+
+<style>
+.plain{padding-bottom:110px}
+.plain h2{font-size:clamp(34px,4.2vw,58px);font-stretch:125%}
+#path{padding-top:0}
+.ban{position:relative;margin-bottom:64px}
+.ban img{display:block;width:100%;height:min(46.7vw,86vh);object-fit:cover;object-position:50% 30%}
+.ban .wrap{position:absolute;inset:0;display:grid;align-items:center}
+.ban h2{color:#160b0a;font-size:clamp(34px,5vw,76px);max-width:9.5em;width:58%}
+.rows{margin-top:36px}
+.row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 32px;border-top:1px solid var(--line);padding-block:20px}
+.row>span{color:var(--soft)}
+.row h3{margin:0;font-size:21px;font-weight:560;line-height:1.3}
+.row p{color:var(--soft);max-width:68ch;margin-top:4px}
+.skills{margin-top:100px}
+.skills .row{padding-block:14px}.skills .row p{color:var(--ink);margin:0}
+</style>
+<section class="plain" id="path" data-shape="dust">
+<div class="ban"><img src="images/graduation.jpg" width="2200" height="1028" loading="lazy" alt="Vanuja in graduation gown and cap, leaning against a red stone wall and holding his degree scroll"><div class="wrap"><h2>I trained technicians before I built for them</h2></div></div>
+<div class="wrap">
+<div class="rows">
+<div class="row"><span>2026 to now</span><div><h3>Analyst, SAP at HCLTech Sri Lanka</h3></div></div>
+<div class="row"><span>2024 to 2025</span><div><h3>Trainee automation and application solution engineer at General Innovations</h3><p>Worked on an OCR inspection system that validates production lines with Omron vision cameras, and ran training sessions for technicians.</p></div></div>
+<div class="row"><span>2023 to 2026</span><div><h3>BSc (Hons) Artificial Intelligence and Data Science, first class</h3><p>Informatics Institute of Technology, Sri Lanka, with Robert Gordon University, Aberdeen. Research in retrieval-augmented generation, compact language models, industrial maintenance, offline deployment and human-AI collaboration.</p></div></div>
+<div class="row"><span>2022</span><div><h3>Foundation Certificate in Higher Education, distinction</h3><p>Informatics Institute of Technology, computing pathway.</p></div></div>
+</div>
+<div class="skills"><h2>What I work with</h2><div class="rows">
+<div class="row"><span>Language and retrieval</span><p>LangChain, Hugging Face, Ollama, FAISS, BM25, OpenAI API</p></div>
+<div class="row"><span>Machine learning</span><p>PyTorch, TensorFlow, Keras, TensorFlow Lite, scikit-learn</p></div>
+<div class="row"><span>Vision</span><p>YOLOv8, EfficientNetV2, Inception V3</p></div>
+<div class="row"><span>Data</span><p>Python, SQL, MySQL, Pandas, NumPy, Power BI, Matplotlib</p></div>
+<div class="row"><span>Also</span><p>Java, Streamlit, Git, Jupyter, and the basics of AWS and Azure</p></div>
+</div></div>
+</div></section>
+
+<style>
+.end{align-items:end;padding-bottom:48px}
+.end .wrap{display:grid;gap:22px}
+.end h2{white-space:normal;font-stretch:125%}
+.mail{font-size:clamp(19px,2.6vw,34px);overflow-wrap:anywhere}
+</style>
+<section class="act end" id="contact" data-shape="hello"><div class="wrap">
+<h2>Working on something similar?</h2>
+<p class="lead" style="margin:0;max-width:36em">I'm glad to talk about research in small language models, retrieval and edge AI, and about AI and ML roles.</p>
+<a class="mail" href="mailto:desilvavanuja@gmail.com">desilvavanuja@gmail.com</a>
+<div class="go"><a class="btn" href="https://github.com/VanujaDesilva">GitHub</a><a class="btn" href="https://www.linkedin.com/in/vanuja-desilva">LinkedIn</a><a class="btn" href="cv.html">CV</a></div>
+</div></section>
+</main>
+<style>
+@media(max-width:800px){
+nav{gap:0 16px;justify-content:space-between}
+.act{align-items:end;padding-block:46svh 56px}
+.act.hero,.act.end{padding-top:40svh}
+.act .txt{width:100%}
+.act:not(.hero):not(.end) .txt{background:linear-gradient(#0000,#000c 60px);padding-top:30px}
+.act h2{font-size:clamp(34px,10.4vw,60px)}
+.end h2{font-size:clamp(32px,9vw,54px)}
+.row{grid-template-columns:1fr}
+.me img{width:112px}.me{gap:16px;align-items:start}.me .go{gap:8px}.me .btn{padding:0 14px}
+.ban{margin-bottom:40px}.ban img{height:auto;aspect-ratio:1;object-position:82% 50%}
+.ban .wrap{position:static;display:block;padding-top:28px}.ban h2{color:var(--ink);width:auto}
+}
+</style>
+<script src="field.js"></script>
+<script src="retriever.js"></script>
+</body>
+</html>
